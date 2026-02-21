@@ -1,4 +1,5 @@
 # train.py
+import os
 import torch
 
 from IKEAActionDataset import IKEAActionVideoClipDataset as clip_dataset
@@ -16,6 +17,7 @@ def main():
     # dataset
     clips = clip_dataset(
         dataset_path=cfg.dataset_path,
+        db_filename=cfg.db_filename,
         train_filename=cfg.train_filename,
         test_filename=cfg.test_filename,
         set=cfg.set_name,
@@ -26,8 +28,11 @@ def main():
         mode="vid",
         resize=cfg.resize,
     )
-
+    
     train_ds, val_ds = split_by_video(clips, val_ratio=cfg.val_ratio, seed=cfg.seed)
+    print("Total clips:", len(clips))
+    print("Train ds:", len(train_ds))
+    print("Val ds:", len(val_ds))
     train_loader, val_loader = make_loaders(train_ds, val_ds, cfg.batch_size, cfg.num_workers)
 
     # model

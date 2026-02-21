@@ -1,0 +1,41 @@
+=== Job info ===
+sáb feb 21 17:56:10 UTC 2026
+r2n4.hpc.lan
+/home/y222/y222585/video-understanding
+SLURM_JOB_ID=1045867
+
+=== Python/Conda ===
+/home/y222/y222585/conda/envs/ml-video/bin/python
+Python 3.12.12
+/home/y222/y222585/conda/condabin/conda
+conda 25.11.1
+
+=== GPU ===
+Sat Feb 21 17:56:17 2026       
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 545.23.08              Driver Version: 545.23.08    CUDA Version: 12.3     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA A100-PCIE-40GB          On  | 00000000:06:00.0 Off |                    0 |
+| N/A   29C    P0              33W / 250W |      4MiB / 40960MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+                                                                                         
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|  No running processes found                                                           |
++---------------------------------------------------------------------------------------+
+
+=== Torch ===
+torch: 2.6.0+cu124
+cuda available: True
+cuda device: NVIDIA A100-PCIE-40GB
+cwd: /media/beegfs/home/y222/y222585/video-understanding
+
+=== Running training ===

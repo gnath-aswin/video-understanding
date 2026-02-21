@@ -10,7 +10,7 @@ mlflow==3.10
 
 # Data Processing
 numpy>=1.24
-opencv-python==4.13
+opencv-python==4.13.0.92
 scikit-learn==1.7.2
 tqdm==4.66
 

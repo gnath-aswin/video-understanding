@@ -3,7 +3,8 @@ from dataclasses import dataclass
 @dataclass
 class CFG:
     # data
-    dataset_path: str = "./data"
+    dataset_path: str = "/home/y222/y222585/data/ikea_dataset"
+    db_filename: str = "ikea_annotation_db_full"
     train_filename: str = "train_demo.txt"
     test_filename: str = "test_demo.txt"
     set_name: str = "train"
@@ -33,4 +34,4 @@ class CFG:
 
     # mlflow
     use_mlflow: bool = True
-    mlflow_experiment: str = "IKEA_ASM_ResNetGRU"
+    mlflow_experiment: str = "Slurm_demo_mlflow_IKEA_ASM_ResNetGRU"

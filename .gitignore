@@ -65,6 +65,6 @@ Thumbs.db
 # =========================
 # Slurm files
 # =========================
-.sbath
-.out
-.err
+*.sbath
+*.out
+*.err

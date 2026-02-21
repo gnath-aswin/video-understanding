@@ -1,4 +1,4 @@
-name: genai
+name: ml-video
 channels:
   - defaults
 dependencies:

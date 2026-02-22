@@ -5,7 +5,7 @@ class CFG:
     # data
     dataset_path: str = "/home/y222/y222585/data/ikea_dataset"
     db_filename: str = "ikea_annotation_db_full"
-    train_filename: str = "train_demo.txt"
+    train_filename: str = "train_cross_env.txt"
     test_filename: str = "test_demo.txt"
     set_name: str = "train"
     camera: str = "dev2"
@@ -29,9 +29,9 @@ class CFG:
     seed: int = 0
 
     # system
-    num_workers: int = 0   # Windows + sqlite safety
+    num_workers: int = 4   # Windows + sqlite safety
     ckpt_dir: str = "checkpoints"
 
     # mlflow
     use_mlflow: bool = True
-    mlflow_experiment: str = "Slurm_demo_mlflow_IKEA_ASM_ResNetGRU"
+    mlflow_experiment: str = "Slurm_optimize_IKEA_ASM_ResNetGRU"

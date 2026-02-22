@@ -260,8 +260,6 @@ class IKEAActionVideoClipDataset(IKEAActionDataset):
                 video_full_path = os.path.join(self.dataset_path, video_path)
             if not video_name in self.video_list:
                 continue
-            if video_name in self.video_list:
-                print(f"{video_name} found ")
             if n_frames < 66 * self.frame_skip:  # check video length
                 continue
             if not os.path.exists(video_full_path):  # check if frame folder exists

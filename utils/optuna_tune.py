@@ -18,9 +18,9 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Optuna tuning for ResNet18-GRU on IKEA ASM")
 
     # Tuning control
-    parser.add_argument("--epochs", type=int, default=2,
+    parser.add_argument("--epochs", type=int, default=3,
                         help="Number of epochs per trial")
-    parser.add_argument("--n_trials", type=int, default=5,
+    parser.add_argument("--n_trials", type=int, default=50,
                         help="Number of Optuna trials")
     parser.add_argument("--study_name", type=str, default="ikea_resnet18_gru",
                         help="Optuna study name")
@@ -34,12 +34,12 @@ def suggest_cfg(trial: optuna.Trial, base: CFG) -> CFG:
     """Return a modified copy of CFG with trial-suggested hyperparams."""
     cfg = copy.deepcopy(base)
 
-    cfg.lr = trial.suggest_float("lr", 1e-5, 3e-4, log=True)
+    cfg.lr = trial.suggest_float("lr", 1e-6, 3e-4, log=True)
     cfg.weight_decay = trial.suggest_float("weight_decay", 1e-6, 1e-3, log=True)
     cfg.lam = trial.suggest_float("lam", 0.5, 2.0)
 
-    cfg.hidden_size = trial.suggest_categorical("hidden_size", [128, 256])
-    cfg.batch_size = trial.suggest_categorical("batch_size", [4, 8])
+    cfg.hidden_size = trial.suggest_categorical("hidden_size", [128, 256, 512])
+    cfg.batch_size = trial.suggest_categorical("batch_size", [4, 8, 12])
     cfg.freeze_backbone = trial.suggest_categorical("freeze_backbone", [False, True])
 
     # Keep epochs small for tuning; later you train longer with best params
@@ -144,6 +144,10 @@ def main():
         resize=base_cfg.resize,
     )
 
+    print("Total clips:", len(clips))
+    print("Train ds:", len(train_ds))
+    print("Val ds:", len(val_ds))
+    
     # Fixed split for all trials (important for fairness)
     train_ds, val_ds = split_by_video(clips, val_ratio=base_cfg.val_ratio, seed=base_cfg.seed)
 
@@ -172,11 +176,11 @@ def main():
 
     print("Saved best parameters to best_optuna_params.json")
 
-    # # Optional: print top 5
-    # top = sorted(study.trials, key=lambda t: t.value if t.value is not None else 1e9)[:5]
-    # print("\nTop 5 trials:")
-    # for t in top:
-    #     print(f"trial {t.number}: value={t.value} params={t.params}")
+    # Optional: print top 5
+    top = sorted(study.trials, key=lambda t: t.value if t.value is not None else 1e9)[:5]
+    print("\nTop 5 trials:")
+    for t in top:
+        print(f"trial {t.number}: value={t.value} params={t.params}")
 
 
 if __name__ == "__main__":

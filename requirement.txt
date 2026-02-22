@@ -19,3 +19,4 @@ matplotlib>=3.7
 
 # Utilities
 pandas>=2.0
+plotly==6.5

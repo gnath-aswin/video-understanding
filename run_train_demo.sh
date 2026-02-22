@@ -1,12 +1,12 @@
 #!/bin/bash
 ##----------------------- Start job description -----------------------
-#SBATCH --job-name=video-understanding-demo
-#SBATCH --time=02:00:00
+#SBATCH --job-name=video-understanding-optimize
+#SBATCH --time=48:00:00
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=4
+#SBATCH --cpus-per-task=8
 #SBATCH --partition=standard-gpu
 #SBATCH --gres=gpu:a100:1
-#SBATCH --mem=32G
+#SBATCH --mem=64G
 #SBATCH --output=slurm-%x-%j.out
 #SBATCH --error=slurm-%x-%j.err
 ##------------------------ End job description ------------------------
@@ -56,4 +56,4 @@ echo
 # export USE_MLFLOW="0"
 
 echo "=== Running training ==="
-srun python train_mlflow.py
+srun python -m utils.optuna_tune --study_name ikea_resnet18_gru_optim
